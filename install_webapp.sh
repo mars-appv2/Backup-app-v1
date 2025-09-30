@@ -2,13 +2,14 @@
 
 # Colors for output
 RED='\033[0;31m'
-GREEN='\033# Install required packages
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m' # No Color
+
+# Install required packages
 echo -e "${YELLOW}Installing required packages...${NC}"
-apt install -location ~ \.php$ {
-        fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
-        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
-        include fastcgi_params;
-    }   nginx \
+apt install -y \
+    nginx \
     mysql-server \
     php7.4 \
     php7.4-fpm \
@@ -23,7 +24,7 @@ apt install -location ~ \.php$ {
     composer \
     unzip \
     git \
-    curl33[1;33m'
+    curl
 NC='\033[0m' # No Color
 
 # Function to show progress bar
@@ -84,15 +85,16 @@ echo -e "\n${YELLOW}[2/6] Installing required packages...${NC}"
 apt install -y \
     nginx \
     mysql-server \
-    php8.1 \
-    php8.1-fpm \
-    php8.1-mysql \
-    php8.1-mbstring \
-    php8.1-xml \
-    php8.1-curl \
-    php8.1-zip \
-    php8.1-gd \
-    php8.1-cli \
+    php7.4 \
+    php7.4-fpm \
+    php7.4-mysql \
+    php7.4-mbstring \
+    php7.4-xml \
+    php7.4-curl \
+    php7.4-zip \
+    php7.4-gd \
+    php7.4-cli \
+    php7.4-bcmath \
     composer \
     unzip \
     git \
@@ -130,10 +132,10 @@ EOF
 
 # Configure PHP
 echo -e "${YELLOW}Configuring PHP...${NC}"
-sed -i 's/memory_limit = .*/memory_limit = 256M/' /etc/php/8.1/fpm/php.ini
-sed -i 's/upload_max_filesize = .*/upload_max_filesize = 64M/' /etc/php/8.1/fpm/php.ini
-sed -i 's/post_max_size = .*/post_max_size = 64M/' /etc/php/8.1/fpm/php.ini
-systemctl restart php8.1-fpm
+sed -i 's/memory_limit = .*/memory_limit = 256M/' /etc/php/7.4/fpm/php.ini
+sed -i 's/upload_max_filesize = .*/upload_max_filesize = 64M/' /etc/php/7.4/fpm/php.ini
+sed -i 's/post_max_size = .*/post_max_size = 64M/' /etc/php/7.4/fpm/php.ini
+systemctl restart php7.4-fpm
 
 # Configure Nginx
 echo -e "${YELLOW}Configuring Nginx...${NC}"
@@ -160,7 +162,7 @@ server {
     error_page 404 /index.php;
 
     location ~ \.php$ {
-        fastcgi_pass unix:/var/run/php/php8.1-fpm.sock;
+        fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
         fastcgi_param SCRIPT_FILENAME \$realpath_root\$fastcgi_script_name;
         include fastcgi_params;
     }
