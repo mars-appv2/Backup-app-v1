@@ -2,8 +2,28 @@
 
 # Colors for output
 RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
+GREEN='\033# Install required packages
+echo -e "${YELLOW}Installing required packages...${NC}"
+apt install -location ~ \.php$ {
+        fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        include fastcgi_params;
+    }   nginx \
+    mysql-server \
+    php7.4 \
+    php7.4-fpm \
+    php7.4-mysql \
+    php7.4-mbstring \
+    php7.4-xml \
+    php7.4-curl \
+    php7.4-zip \
+    php7.4-gd \
+    php7.4-cli \
+    php7.4-bcmath \
+    composer \
+    unzip \
+    git \
+    curl33[1;33m'
 NC='\033[0m' # No Color
 
 # Function to show progress bar
@@ -193,16 +213,13 @@ sed -i "s/RADIUS_HOST=.*/RADIUS_HOST=$radius_ip/" .env
 sed -i "s/RADIUS_PORT=.*/RADIUS_PORT=$radius_port/" .env
 sed -i "s/RADIUS_SECRET=.*/RADIUS_SECRET=$radius_secret/" .env
 
-# Configure Telegram
-echo -e "${YELLOW}Configure Telegram Bot:${NC}"
-read -p "Enter Telegram Bot Token: " telegram_token
-read -p "Enter Telegram Chat ID: " telegram_chat
-read -p "Enter Telegram Webhook Secret: " telegram_secret
-
-# Update Telegram configuration in .env
-sed -i "s/TELEGRAM_BOT_TOKEN=.*/TELEGRAM_BOT_TOKEN=$telegram_token/" .env
-sed -i "s/TELEGRAM_DEFAULT_CHAT_ID=.*/TELEGRAM_DEFAULT_CHAT_ID=$telegram_chat/" .env
-sed -i "s/TELEGRAM_WEBHOOK_SECRET=.*/TELEGRAM_WEBHOOK_SECRET=$telegram_secret/" .env
+# Telegram configuration can be done through web interface
+echo -e "${YELLOW}Telegram Bot Configuration:${NC}"
+echo "Please configure Telegram Bot settings through the web interface:"
+echo "1. Login to the application"
+echo "2. Go to Settings > Telegram Bot"
+echo "3. Enter your bot token and chat IDs"
+echo "4. Test the connection"
 
 # Run migrations and setup application
 echo -e "${YELLOW}Running migrations and optimizing application...${NC}"
@@ -247,11 +264,6 @@ RADIUS:
   Port: $radius_port
   Secret: $radius_secret
 
-Telegram:
-  Bot Token: $telegram_token
-  Chat ID: $telegram_chat
-  Webhook Secret: $telegram_secret
-
 Web Interface: http://$(curl -s ifconfig.me)
 EOF
 chmod 600 /root/.backup-app-credentials.txt
@@ -269,8 +281,8 @@ echo -e "${GREEN}RADIUS Server:${NC} $radius_ip:$radius_port"
 echo -e "\n${YELLOW}Next Steps:${NC}"
 echo -e "1. ${GREEN}Set up SSL certificate:${NC}"
 echo "   sudo certbot --nginx -d your-domain.com"
-echo -e "2. ${GREEN}Configure Telegram webhook:${NC}"
-echo "   https://your-domain/telegram/webhook/$telegram_secret"
+echo -e "2. ${GREEN}Configure Telegram Bot:${NC}"
+echo "   Go to Settings > Telegram Bot in the web interface"
 echo -e "3. ${GREEN}Set up monitoring:${NC}"
 echo "   Login to admin panel and configure monitoring rules"
 echo -e "4. ${GREEN}Add Mikrotik devices:${NC}"
